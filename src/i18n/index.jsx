@@ -38,8 +38,7 @@ export function LocaleProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = activeDictionary.app.name
-  }, [activeDictionary, locale])
+  }, [locale])
 
   const value = useMemo(() => ({
     locale,

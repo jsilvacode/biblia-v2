@@ -66,6 +66,11 @@
     }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/discovery/home.html" },
+    { "source": "/fe-de-jesus", "destination": "/discovery/course.html" },
+    { "source": "/fe-de-jesus/:slug", "destination": "/discovery/lesson-:slug.html" },
+    { "source": "/creencias", "destination": "/discovery/beliefs.html" },
+    { "source": "/creencias/:slug", "destination": "/discovery/belief-:slug.html" },
     {
       "source": "/api/rpsp",
       "destination": "/api/rpsp"

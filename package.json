@@ -16,7 +16,7 @@
     "audit:public-contract": "node scripts/audit-public-contract.mjs",
     "audit:text-corpus": "node scripts/audit-text-corpus.mjs",
     "prebuild": "npm run build:data-index && npm run build:study-content",
-    "postbuild": "npm run build:legacy-endpoints && npm run audit:public-contract && npm run audit:text-corpus",
+    "postbuild": "node scripts/build-discovery.mjs && node scripts/audit-discovery.mjs && npm run build:legacy-endpoints && npm run audit:public-contract && npm run audit:text-corpus",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",

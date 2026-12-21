@@ -9,6 +9,17 @@ import { getStudyLesson, loadStudyLesson, studyLessons } from './studyContent'
 import { useStudyLessonProgress } from './studyLessonProgress'
 import { StudyQuestionCheck } from './StudyQuestionCheck.jsx'
 import styles from './Studies.module.css'
+import { previews } from '../../content/la-fe-de-jesus/previews'
+
+function LessonPreview({ lesson }) {
+  const [question, answer, reference] = previews[lesson.id]
+  return (
+    <section>
+      <h2>{question}</h2>
+      <p>{answer} <cite>{reference}</cite></p>
+    </section>
+  )
+}
 
 const COURSE_PATH = '/fe-de-jesus'
 
@@ -144,6 +155,8 @@ function StudyLessonContent() {
           <Icon name="lock" size={28} />
           <p className={styles.progressEyebrow}>{t('studies.lessonLocked')}</p>
           <h1>{lessonSummary.title}</h1>
+          <p>{lessonSummary.summary}</p>
+          <LessonPreview lesson={lessonSummary} />
           <p>{t('studies.completeFirst', { number: access.blockingLesson?.order })}</p>
           <Link className={styles.primaryAction} to={`${COURSE_PATH}/${resumeLesson.slug}`}>
             {t('studies.continueStudy')} <Icon name="arrowRight" size={17} />
@@ -212,6 +225,7 @@ function StudyLessonContent() {
           </div>
           <h1>{lesson.title}</h1>
           <p>{lesson.summary}</p>
+          <LessonPreview lesson={lesson} />
         </header>
 
         <div className={styles.lessonSections}>

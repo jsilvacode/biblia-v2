@@ -313,7 +313,7 @@ function BeliefsContent() {
         <section aria-label="Referencias bíblicas de la declaración oficial" className={styles.references}>
           <OfficialReferences references={belief.references} title={belief.title} />
         </section>
-        <p className={styles.sourceLink}><a href={belief.source.officialSpanishWebUrl} rel="noreferrer" target="_blank">Ver declaración oficial en la División Sudamericana ↗</a></p>
+        <p className={styles.sourceLink}>Fuente: Iglesia Adventista del Séptimo Día · <a href={belief.source.officialSpanishWebUrl} rel="noreferrer" target="_blank">Ver declaración oficial en la División Sudamericana ↗</a></p>
       </article>
       <ExpandedBelief beliefNumber={belief.number} key={belief.number} title={belief.title} />
       <div className={styles.notesFooter}><button aria-haspopup="dialog" onClick={openNotes} type="button">Notas sobre la versión <Icon name="arrowRight" size={16} /></button></div>
