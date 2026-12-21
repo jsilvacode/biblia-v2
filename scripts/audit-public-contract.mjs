@@ -50,7 +50,9 @@ for (const book of books) {
 }
 
 const vercel = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'))
-const hasSpaFallback = vercel.rewrites?.some(({ destination }) => destination === '/index.html')
+const fallback = vercel.rewrites?.at(-1)
+const hasSpaFallback = fallback?.source === '/(.*)' && fallback.destination === '/app/index.html'
+  && (await readFile(join(root, 'dist/app/index.html'), 'utf8')).includes('<div id="root"></div>')
 const dataRule = vercel.headers?.find(({ source }) => source.startsWith('/data/'))
 const allowsCrossOrigin = dataRule?.headers?.some(({ key, value }) => key.toLowerCase() === 'access-control-allow-origin' && value === '*')
 const trailingReaderRedirect = vercel.redirects?.some(({ source, destination }) => (

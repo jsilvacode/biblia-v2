@@ -23,7 +23,7 @@ async function handler(request) {
 
   const origin = getRequestOrigin(request)
   const query = Object.fromEntries(new URL(request.url).searchParams.entries())
-  const html = await readFile(join(process.cwd(), 'dist', 'index.html'), 'utf8')
+  const html = await readFile(join(process.cwd(), 'dist', 'app', 'index.html'), 'utf8')
   let metadata = createAppShareMetadata(origin)
   let cacheControl = 'public, s-maxage=86400, stale-while-revalidate=604800'
 

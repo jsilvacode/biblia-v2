@@ -12,6 +12,10 @@ const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replac
 const link = (path, title) => `<a href="${esc(path)}">${esc(title)}</a>`
 const paths = new Set()
 await mkdir('dist/discovery', { recursive: true })
+// Vercel serves the physical root index before rewrites. Preserve a neutral
+// template for the SPA fallback and the dynamic verse and daily share cards.
+await mkdir('dist/app', { recursive: true })
+await writeFile('dist/app/index.html', template)
 
 async function publish(path, file, title, description, body, details = {}) {
   assert(!paths.has(path), `Duplicate URL: ${path}`)
@@ -26,7 +30,7 @@ async function publish(path, file, title, description, body, details = {}) {
   }).replace('</head>', () => `<script id="discovery" type="application/ld+json">${schema}</script></head>`)
     .replace('<div id="root"></div>', () => `<div id="root"><main>${body}</main></div>`)
   assert(html.includes('<main>') && html.includes(`rel="canonical" href="${canonicalUrl}"`))
-  await writeFile(`dist/discovery/${file}.html`, html)
+  await writeFile(path === '/' ? 'dist/index.html' : `dist/discovery/${file}.html`, html)
 }
 
 const intro = `Estudia la Biblia con ${manifest.length} lecciones de La Fe de Jesús. Explora preguntas, referencias bíblicas y ejercicios para repasar lo aprendido.`

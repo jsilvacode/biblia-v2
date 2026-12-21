@@ -18,7 +18,7 @@ for (const url of locations) {
   const slug = path.split('/').pop()
   const indexes = { '/': 'home', '/fe-de-jesus': 'course', '/creencias': 'beliefs' }
   const file = indexes[path] ?? (path.startsWith('/creencias/') ? `belief-${slug}` : `lesson-${slug}`)
-  const dom = new JSDOM(await read(`discovery/${file}.html`), { url })
+  const dom = new JSDOM(await read(path === '/' ? 'index.html' : `discovery/${file}.html`), { url })
   const doc = dom.window.document
   assert.equal(doc.querySelectorAll('link[rel=canonical]').length, 1)
   assert.equal(doc.querySelector('link[rel=canonical]').href, url)
