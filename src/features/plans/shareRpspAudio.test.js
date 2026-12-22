@@ -45,7 +45,7 @@ describe('Reavivados audio sharing', () => {
   })
 
   it('rejects invalid dates, missing metadata and audio outside the official source', () => {
-    for (const date of ['2026-02-30', '2027-01-01', null]) expect(createRpspAudioShareData({ ...options, date })).toBeNull()
+    for (const date of ['2026-02-30', '2028-01-01', null]) expect(createRpspAudioShareData({ ...options, date })).toBeNull()
     expect(createRpspAudioShareData()).toBeNull()
     expect(createRpspAudioShareData(null)).toBeNull()
     expect(createRpspAudioShareData({ ...options, episode: null })).toBeNull()

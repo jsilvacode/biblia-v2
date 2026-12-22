@@ -56,6 +56,13 @@ describe('rpspProgress', () => {
     expect(readRpspProgressForReading({ date, reference: { book: 19, chapter: 40 } })).toBeNull()
   })
 
+  it('keeps the stored 2026 checkpoint when looking up the next year', () => {
+    const oldReading = { date: '2026-12-31', reference: { book: 19, chapter: 146 } }
+    saveRpspProgress({ ...oldReading, verse: 5, audioPosition: 25 })
+    expect(readRpspProgressForReading({ date: '2027-01-01', reference: { book: 19, chapter: 147 } })).toBeNull()
+    expect(readRpspProgressForReading(oldReading)).toMatchObject({ verse: 5, audioPosition: 25 })
+  })
+
   it('rejects malformed local data without affecting the page', () => {
     window.localStorage.setItem(RPSP_PROGRESS_STORAGE_KEY, '{not-json')
     expect(readRpspProgress()).toBeNull()

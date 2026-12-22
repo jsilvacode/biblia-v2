@@ -45,7 +45,7 @@ describe('Reavivados share metadata', () => {
     expect(resolveMetadata).toHaveBeenCalledWith(expect.objectContaining({ date }))
   })
 
-  it.each(['2026-02-30', 'invalid', '2027-01-01'])('rejects an invalid or unsupported date (%s) before calling the source', async (invalidDate) => {
+  it.each(['2026-02-30', 'invalid', '2028-01-01'])('rejects an invalid or unsupported date (%s) before calling the source', async (invalidDate) => {
     const resolver = vi.fn()
     await expect(loadRpspShareMetadata({ origin, date: invalidDate, resolveMetadata: resolver })).rejects.toThrow()
     expect(resolver).not.toHaveBeenCalled()
@@ -79,6 +79,12 @@ describe('Reavivados share metadata', () => {
     await vi.advanceTimersByTimeAsync(5000)
     await assertion
     expect(sourceSignal.aborted).toBe(true)
+  })
+
+  it('preserves the 2027 chapter in fallback metadata without audio', () => {
+    const metadata = createRpspFallbackMetadata({ origin, date: '2027-01-01' })
+    expect(metadata.canonicalUrl).toBe(`${origin}/reavivados/2027-01-01`)
+    expect(metadata.title).toContain('Salmos 147')
   })
 
   it('keeps the exact dated calendar identity in temporary fallback metadata', () => {

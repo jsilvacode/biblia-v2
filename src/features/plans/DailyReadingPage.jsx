@@ -187,7 +187,7 @@ export default function DailyReadingPage() {
       <div className={`page ${styles.dailyPage}`}>
         <section className={styles.unavailable}>
           <p className={styles.kicker}>Reavivados por su Palabra</p>
-          <h1>{sessionPlan.status === 'invalid_date' ? t('dailyAudio.invalidDate') : 'El calendario de esta experiencia está disponible durante 2026.'}</h1>
+          <h1>{sessionPlan.status === 'invalid_date' ? t('dailyAudio.invalidDate') : 'El calendario de esta experiencia está disponible para 2026 y 2027.'}</h1>
           <p>La Biblia completa sigue disponible para que elijas cualquier libro y capítulo.</p>
           {sharedDate !== undefined && <Link to="/reavivados">{t('dailyAudio.viewToday')}</Link>}
         </section>

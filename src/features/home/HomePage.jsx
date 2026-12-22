@@ -7,7 +7,7 @@ import { formatReference, getVersion } from '../bible/catalog'
 import { getReaderPath } from '../bible/readerPath'
 import { InstallInvitation } from '../install/InstallInvitation'
 import { getRpspPlanState } from '../plans/rpsp2026'
-import { getLocalRpspDate } from '../plans/rpspDate'
+import { useRpspLocalDate } from '../plans/useRpspLocalDate'
 import { readRpspProgressForReading } from '../plans/rpspProgress'
 import { useReadingState } from '../reading/ReadingProvider'
 import { createVerseShareData, createVerseShareUrl, shareVerse } from '../reader/shareVerse'
@@ -63,10 +63,11 @@ export default function HomePage() {
   const [promiseFeedback, setPromiseFeedback] = useState('')
   const hasReadingHistory = Boolean(lastRead.updatedAt)
   const version = getVersion(settings.bibleVersion)
-  const dailyPlan = getRpspPlanState(new Date())
+  const dailyDate = useRpspLocalDate()
+  const dailyPlan = getRpspPlanState(new Date(`${dailyDate}T12:00:00`))
   const dailyReference = formatReference(dailyPlan.reading, locale)
   const dailyProgress = dailyPlan.status === 'active'
-    ? readRpspProgressForReading({ date: getLocalRpspDate(), reference: dailyPlan.reading })
+    ? readRpspProgressForReading({ date: dailyDate, reference: dailyPlan.reading })
     : null
   const promiseReference = formatPromiseReference(promise, locale)
   const promisePath = promise ? getReaderPath({

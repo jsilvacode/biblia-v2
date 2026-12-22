@@ -149,6 +149,16 @@ describe('RPSP metadata endpoint', () => {
     await expect(anotherDay.json()).resolves.toMatchObject({ status: 'unavailable', episode: null })
   })
 
+  it('resolves the new year chapter without requiring published audio', async () => {
+    const unavailable = vi.fn().mockRejectedValue(new Error('Offline'))
+    const response = await handlerWith(unavailable, { fallbackEntries: [] })(
+      new Request(`${origin}/api/rpsp?date=2027-01-01`),
+    )
+    await expect(response.json()).resolves.toMatchObject({
+      date: '2027-01-01', reference: { book: 19, chapter: 147 }, episode: null,
+    })
+  })
+
   it('keeps malformed and out-of-calendar dates distinct', async () => {
     const fetchMock = vi.fn()
     const handler = handlerWith(fetchMock)
@@ -157,7 +167,7 @@ describe('RPSP metadata endpoint', () => {
     expect(malformed.status).toBe(400)
     await expect(malformed.json()).resolves.toEqual({ error: 'invalid_date' })
 
-    const outOfCalendar = await handler(new Request(`${origin}/api/rpsp?date=2027-01-01`))
+    const outOfCalendar = await handler(new Request(`${origin}/api/rpsp?date=2028-01-01`))
     await expect(outOfCalendar.json()).resolves.toMatchObject({ status: 'out_of_calendar', episode: null, reference: null })
     expect(fetchMock).not.toHaveBeenCalled()
   })

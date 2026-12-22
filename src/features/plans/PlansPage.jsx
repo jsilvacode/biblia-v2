@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { PageIntro } from '../../components/ui/PageIntro'
 import { Icon } from '../../components/ui/Icon'
@@ -6,6 +5,7 @@ import { useI18n } from '../../i18n'
 import { formatReference } from '../bible/catalog'
 import { getReaderPath } from '../bible/readerPath'
 import { getRpspPlanState, getRpspReadingWindow } from './rpsp2026'
+import { useRpspLocalDate } from './useRpspLocalDate'
 import styles from './PlansPage.module.css'
 
 function formatReadingDate(date, locale) {
@@ -14,11 +14,12 @@ function formatReadingDate(date, locale) {
 
 export default function PlansPage() {
   const { locale, t } = useI18n()
-  const planState = useMemo(() => getRpspPlanState(new Date()), [])
+  const localDate = useRpspLocalDate()
+  const planState = getRpspPlanState(new Date(`${localDate}T12:00:00`))
   const { reading, status } = planState
   const readingLabel = formatReference(reading, locale)
   const progress = status === 'upcoming' ? 0 : status === 'completed' ? 100 : Math.round((reading.day / reading.total) * 100)
-  const readingWindow = getRpspReadingWindow(reading.day, 7)
+  const readingWindow = getRpspReadingWindow(reading.day, 7, reading.date.getFullYear())
 
   return (
     <div className={`page ${styles.plansPage}`}>
@@ -54,11 +55,11 @@ export default function PlansPage() {
       <section className={styles.schedule} aria-labelledby="schedule-title">
         <div className={styles.sectionHeading}>
           <h2 id="schedule-title">{t('plans.nextReadings')}</h2>
-          <span>2026</span>
+          <span>{reading.date.getFullYear()}</span>
         </div>
         <div className={styles.readingList}>
           {readingWindow.map((item, index) => (
-            <Link className={`${styles.readingRow} ${index === 0 ? styles.currentReading : ''}`} key={item.day} to={getReaderPath(item)}>
+            <Link className={`${styles.readingRow} ${index === 0 ? styles.currentReading : ''}`} key={`${item.date.getFullYear()}:${item.day}`} to={getReaderPath(item)}>
               <span className={styles.dayNumber}>{item.day}</span>
               <span>
                 <strong>{formatReference(item, locale)}</strong>

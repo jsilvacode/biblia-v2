@@ -1,10 +1,9 @@
-import { getRpspReadingByDay } from './rpsp2026.js'
+import { getRpspReadingByDay, RPSP_FIRST_YEAR, RPSP_LAST_YEAR } from './rpsp2026.js'
 
-const RPSP_YEAR = 2026
 const DAY_IN_MS = 86_400_000
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/u
-const planStart = Date.UTC(RPSP_YEAR, 0, 1)
-const planEnd = Date.UTC(RPSP_YEAR, 11, 31)
+const planStart = Date.UTC(RPSP_FIRST_YEAR, 0, 1)
+const planEnd = Date.UTC(RPSP_LAST_YEAR, 11, 31)
 
 function exactCalendarDate(year, month, day) {
   const date = new Date(Date.UTC(year, month - 1, day))
@@ -41,8 +40,8 @@ export function getRpspReadingForDate(value) {
     return { status: 'out_of_calendar', date: parsed.date, reference: null, reading: null }
   }
 
-  const day = Math.floor((stamp - planStart) / DAY_IN_MS) + 1
-  const reading = getRpspReadingByDay(day)
+  const day = Math.floor((stamp - Date.UTC(parsed.year, 0, 1)) / DAY_IN_MS) + 1
+  const reading = getRpspReadingByDay(day, parsed.year)
   if (!reading) return { status: 'out_of_calendar', date: parsed.date, reference: null, reading: null }
 
   return {

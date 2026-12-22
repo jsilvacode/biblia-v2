@@ -214,3 +214,23 @@ test('a chapter error has its own retry and does not hide the audio state', asyn
   await page.getByRole('button', { name: /Intentar de nuevo|Try again|Tentar novamente/ }).click()
   await expect(page.locator('[data-rpsp-verse]').first()).toBeVisible()
 })
+
+test('the new year reading is available on home and dated routes without audio', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00-03:00'))
+  await page.route('**/api/rpsp?date=*', async (route) => {
+    const date = new URL(route.request().url()).searchParams.get('date')
+    await route.fulfill({ json: {
+      date, reference: { book: 19, chapter: date === '2027-01-01' ? 147 : 146 },
+      episode: null, status: 'pending', schemaVersion: 1,
+    } })
+  })
+  await page.goto('/')
+  await expect(page.locator('a[href="/reavivados"]').first()).toContainText('Salmos 147')
+  await page.goto('/reavivados/2027-01-01')
+  await expect(page.getByRole('heading', { name: 'Salmos 147', exact: true }).first()).toBeVisible()
+  await expect(page.locator('[data-rpsp-verse]').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Compartir cápsula', exact: true })).toHaveCount(0)
+  await page.goto('/reavivados/2026-12-31')
+  await expect(page.getByRole('heading', { name: 'Salmos 146', exact: true }).first()).toBeVisible()
+  await expect(page.locator('[data-rpsp-verse]').first()).toBeVisible()
+})

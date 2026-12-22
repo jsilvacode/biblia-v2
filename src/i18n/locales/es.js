@@ -256,7 +256,7 @@ export default {
   },
   plans: {
     title: 'Reavivados por su Palabra',
-    subtitle: 'Un capítulo de la Biblia cada día, siguiendo el calendario 2026.',
+    subtitle: 'Un capítulo de la Biblia cada día, siguiendo el calendario de Reavivados.',
     featured: 'Reavivados por su Palabra',
     description: 'Lee un capítulo diario y avanza en comunidad a través de las Escrituras.',
     day: 'Día {{day}} de {{total}}',
@@ -266,9 +266,9 @@ export default {
     openReading: 'Leer el capítulo',
     resumeToday: 'Retomar la lectura de hoy',
     progressLabel: '{{progress}}% del plan completado',
-    calendar: 'Calendario 2026',
+    calendar: 'Calendario',
     nextReadings: 'Lecturas del plan',
-    sourceNote: 'Secuencia 2026 de Reavivados por su Palabra: un capítulo diario desde 1 Samuel 24 hasta Salmos 146.',
+    sourceNote: 'Secuencia de Reavivados por su Palabra: un capítulo diario, con los calendarios 2026 y 2027.',
   },
   topics: {
     situationLabel: 'Situación',

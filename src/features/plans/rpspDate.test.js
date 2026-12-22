@@ -17,10 +17,22 @@ describe('civil RPSP dates', () => {
     })
   })
 
+  it.each([
+    ['2026-12-31', 19, 146, 365],
+    ['2027-01-01', 19, 147, 1],
+    ['2027-01-02', 19, 148, 2],
+    ['2027-01-03', 19, 149, 3],
+    ['2027-01-04', 19, 150, 4],
+    ['2027-01-05', 20, 1, 5],
+    ['2027-12-31', 42, 16, 365],
+  ])('resolves %s across the annual boundary', (date, book, chapter, day) => {
+    expect(getRpspReadingForDate(date)).toMatchObject({ status: 'active', date, reference: { book, chapter }, reading: { day, total: 365 } })
+  })
+
   it('keeps valid dates outside the installed calendar explicit', () => {
-    expect(getRpspReadingForDate('2027-01-01')).toEqual({
+    expect(getRpspReadingForDate('2028-01-01')).toEqual({
       status: 'out_of_calendar',
-      date: '2027-01-01',
+      date: '2028-01-01',
       reference: null,
       reading: null,
     })
