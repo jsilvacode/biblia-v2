@@ -54,6 +54,7 @@ export function AppRoutes() {
       <Route element={<AppShell />}>
         <Route index element={<DeferredRoute><HomePage /></DeferredRoute>} />
         <Route path="biblia" element={<DeferredRoute><BibleBrowserPage /></DeferredRoute>} />
+        <Route path="biblia/:book" element={<DeferredRoute><BibleBrowserPage /></DeferredRoute>} />
         <Route path="biblia/:book/:chapter/:verse?" element={<DeferredRoute><ReaderPage /></DeferredRoute>} />
         <Route path="bible" element={<PreserveLocationRedirect pathname="/biblia" />} />
         <Route path="read/:book/:chapter/:verse?" element={<LegacyReaderRedirect />} />

@@ -1,5 +1,5 @@
-import { bibleBooks, normalizeText } from './catalog'
-import { getAllLocalizedBookNames } from './bookNames'
+import { bibleBooks, normalizeText } from './catalog.js'
+import { getAllLocalizedBookNames } from './bookNames.js'
 
 const aliases = {
   juan: 43,

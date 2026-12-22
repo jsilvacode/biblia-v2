@@ -10,13 +10,16 @@ import { useStudyLessonProgress } from './studyLessonProgress'
 import { StudyQuestionCheck } from './StudyQuestionCheck.jsx'
 import styles from './Studies.module.css'
 import { previews } from '../../content/la-fe-de-jesus/previews'
+import { resolveThematicReference } from '../topics/topicReference'
+import { getReaderPath } from '../bible/readerPath'
 
 function LessonPreview({ lesson }) {
   const [question, answer, reference] = previews[lesson.id]
+  const { book, chapterStart } = resolveThematicReference(reference)
   return (
     <section>
       <h2>{question}</h2>
-      <p>{answer} <cite>{reference}</cite></p>
+      <p>{answer} <cite><Link to={getReaderPath({ book, chapter: chapterStart })}>{reference}</Link></cite></p>
     </section>
   )
 }

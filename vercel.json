@@ -66,6 +66,13 @@
     }
   ],
   "rewrites": [
+    { "source": "/reavivados", "destination": "/discovery/reading.html" },
+    { "source": "/este-dia-con-dios", "destination": "/discovery/video.html" },
+    { "source": "/topics", "destination": "/discovery/topics.html" },
+    { "source": "/topics/:category/:situation", "destination": "/discovery/topic-:category-:situation.html" },
+    { "source": "/biblia", "destination": "/discovery/bible.html" },
+    { "source": "/biblia/:book", "destination": "/discovery/book-:book.html" },
+    { "source": "/biblia/:book/:chapter", "destination": "/discovery/chapter-:book-:chapter.html" },
     { "source": "/fe-de-jesus", "destination": "/discovery/course.html" },
     { "source": "/fe-de-jesus/:slug", "destination": "/discovery/lesson-:slug.html" },
     { "source": "/creencias", "destination": "/discovery/beliefs.html" },

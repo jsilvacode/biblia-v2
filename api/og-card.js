@@ -24,7 +24,7 @@ function getQuoteTypography(length) {
   return { fontSize: 40, lineHeight: 1.14, maxWidth: 1090 }
 }
 
-function createCard(metadata, backgroundImage) {
+export function createCard(metadata, backgroundImage) {
   const isVerse = metadata.type === 'article'
   const quote = truncateShareText(metadata.text, isVerse ? 300 : 210)
   const typography = getQuoteTypography(quote.length)
@@ -136,7 +136,7 @@ function createCard(metadata, backgroundImage) {
             maxWidth: typography.maxWidth,
             textShadow: '0 2px 18px rgba(8,5,4,.76)',
           },
-        }, `“${quote}”`),
+        }, metadata.type === 'guide' ? quote : `“${quote}”`),
         element('div', {
           style: {
             color: '#f4ba91',

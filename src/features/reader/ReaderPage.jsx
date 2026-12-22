@@ -11,6 +11,7 @@ import {
   getVersion,
 } from '../bible/catalog'
 import { getReaderPath } from '../bible/readerPath'
+import { relatedGuides } from '../topics/relatedGuides'
 import { loadChapter } from '../bible/bibleRepository'
 import { HomeHeader } from '../home/HomeHeader'
 import { HomePassagePicker } from '../home/HomePassagePicker'
@@ -95,6 +96,7 @@ export default function ReaderPage() {
   const chapterData = chapterResult.key === requestKey ? chapterResult.data : []
   const selectedItem = chapterData.find((item) => item.verse === selectedVerse) ?? null
   const chapterSubtitle = getChapterSubtitle(chapterData)
+  const guides = locale === 'es' && status === 'ready' ? relatedGuides(reference.book, reference.chapter) : []
   const chapterSubtitleVerse = chapterData.find((item) => getValidHeading(item.heading) === chapterSubtitle)?.verse
   useReadingProgress({
     chapterData,
@@ -431,6 +433,17 @@ export default function ReaderPage() {
           <Icon name="arrowRight" size={18} />
         </button>
       </nav>
+      {version.id === 'nbla' && status === 'ready' && (
+        <footer className="reader-guides" lang="en">
+          <small>Scripture taken from Nueva Biblia de las Américas (NBLA), Copyright © 2005 by The Lockman Foundation. Used by permission. <a href="https://www.nuevabiblia.com/" rel="noreferrer" target="_blank">www.NuevaBiblia.com</a></small>
+        </footer>
+      )}
+      {guides.length > 0 && (
+        <nav className="reader-guides" aria-label="Guías de lectura relacionadas">
+          <h2>Para seguir estudiando</h2>
+          <ul>{guides.map(guide => <li key={guide.path}><Link to={guide.path}>{guide.title}</Link></li>)}</ul>
+        </nav>
+      )}
       <ReaderBottomNavigation
         bibleIsOpen={isPassagePickerOpen}
         onOpenBible={openPassagePicker}

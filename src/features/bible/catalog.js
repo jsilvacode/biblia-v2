@@ -1,7 +1,7 @@
-import books from './data/books.json'
-import versions from './data/versions.json'
-import { findBookByRouteSlug, getBookRouteSlug as toBookRouteSlug } from './bookRoute'
-import { getLocalizedBookName } from './bookNames'
+import books from './data/books.json' with { type: 'json' }
+import versions from './data/versions.json' with { type: 'json' }
+import { findBookByRouteSlug, getBookRouteSlug as toBookRouteSlug } from './bookRoute.js'
+import { getLocalizedBookName } from './bookNames.js'
 
 export const bibleBooks = Object.freeze(books)
 export const bibleVersions = Object.freeze(versions)

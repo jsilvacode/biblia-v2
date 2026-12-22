@@ -1,5 +1,5 @@
-import { getBook, getLocalizedBookName } from '../bible/catalog'
-import { parseReference } from '../bible/reference'
+import { getBook, getLocalizedBookName } from '../bible/catalog.js'
+import { parseReference } from '../bible/reference.js'
 
 function normalizeReferenceLabel(label) {
   return String(label ?? '')

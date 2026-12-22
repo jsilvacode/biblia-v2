@@ -48,7 +48,9 @@ describe('share page endpoint', () => {
 
     expect(response.status).toBe(200)
     expect(response.headers.get('Content-Type')).toBe('text/html; charset=utf-8')
-    expect(body).toContain('<div id="root"></div>')
+    expect(body.split('<body>')[1]).not.toContain('Porque de tal manera')
+    expect(body).toContain('<cite>Juan 3:16 · NBLA</cite>')
+    expect(body).toContain('href="/biblia/juan/3"')
     expect(body).toContain('Juan 3:16 | Santa Biblia')
     expect(body).toContain('https://biblia-v2.vercel.app/biblia/juan/3/16?v=nbla')
     expect(body).toContain('Porque de tal manera amó Dios al mundo.')

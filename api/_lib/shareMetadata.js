@@ -201,7 +201,7 @@ export function createAppShareMetadata(origin) {
   }
 }
 
-function escapeHtmlAttribute(value) {
+export function escapeHtmlAttribute(value) {
   return String(value)
     .replace(/&/gu, '&amp;')
     .replace(/"/gu, '&quot;')
@@ -243,5 +243,5 @@ export function renderShareMetadata(metadata) {
 export function injectShareMetadata(html, metadata) {
   const tags = renderShareMetadata(metadata)
   if (!SHARE_META_PATTERN.test(html)) throw new ShareMetadataError('La plantilla HTML no contiene metadatos reemplazables.', 500)
-  return html.replace(SHARE_META_PATTERN, tags)
+  return html.replace(SHARE_META_PATTERN, () => tags)
 }

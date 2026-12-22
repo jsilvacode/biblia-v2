@@ -89,7 +89,8 @@ describe('daily video social HTML', () => {
 
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('public, s-maxage=900, stale-while-revalidate=3600')
-    expect(html).toContain('<div id="root"></div>')
+    expect(html).toContain('<div id="root"><main><h1>')
+    expect(html).toContain('<a href="/este-dia-con-dios">Ver el recurso de hoy</a>')
     expect(html).toContain(`<link rel="canonical" href="${origin}/este-dia-con-dios/${date}" />`)
     expect(html).toContain('Camina &quot;hoy&quot; &amp; confía &lt;siempre&gt; | Este Día con Dios · Santa Biblia')
     expect(html).toContain('https://i.ytimg.com/vi/PbyYEJDJFwg/hqdefault.jpg')
@@ -105,7 +106,7 @@ describe('daily video social HTML', () => {
 
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('no-store')
-    expect(html).toContain('<div id="root"></div>')
+    expect(html).toContain('<div id="root"><main><h1>Este Día con Dios')
     expect(html).toContain(`<link rel="canonical" href="${origin}/este-dia-con-dios/${date}" />`)
     expect(html).not.toContain('i.ytimg.com')
   })

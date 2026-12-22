@@ -8,6 +8,7 @@ import {
 import { createRpspFallbackMetadata, loadRpspShareMetadata } from './_lib/rpspShare.js'
 import {
   createAppShareMetadata,
+  escapeHtmlAttribute as escape,
   getRequestOrigin,
   injectShareMetadata,
   loadVerseShareMetadata,
@@ -57,7 +58,18 @@ async function handler(request) {
     }
   }
 
-  const document = injectShareMetadata(html, metadata)
+  let document = injectShareMetadata(html, metadata)
+  const path = new URL(metadata.canonicalUrl).pathname
+  if (/^\/(?:biblia|reavivados|este-dia-con-dios)\//.test(path)) {
+    const verse = path.startsWith('/biblia/')
+    const parent = path.slice(0, path.lastIndexOf('/'))
+    const content = verse
+      ? `<p>Referencia bíblica: <cite>${escape(metadata.citation)}</cite></p>`
+      : `<p>${escape(metadata.description)}</p>`
+    const back = verse ? 'Leer el capítulo' : 'Ver el recurso de hoy'
+    const body = `<main><h1>${escape(metadata.title)}</h1>${content}<nav><a href="${escape(parent)}">${back}</a></nav></main>`
+    document = document.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+  }
   return new Response(request.method === 'HEAD' ? null : document, {
     headers: {
       'Cache-Control': cacheControl,
